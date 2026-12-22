@@ -123,8 +123,8 @@ static void sbus_print_task(void *arg)
     while (1) {
         if (xQueueReceive(sbus_queue, &data, portMAX_DELAY)) {
 
-            if (data.failsafe) {
-                printf("[SBUS] FAILSAFE\n");
+            if (data.failsafe || data.lost_frame) {
+                puts(data.failsafe ? "[SBUS] FAILSAFE" : "[SBUS] LOST");
                 continue;
             }
 

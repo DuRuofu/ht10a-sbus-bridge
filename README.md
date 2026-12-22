@@ -118,3 +118,9 @@ python sbus_receiver.py
 ## 许可证
 
 MIT License
+
+## T480s 底盘联调
+
+ESP-IDF v5.5.4 已在 ESP32-C3 上验证编译及 USB 输出。进入 software/esp32，使用仓库的 ESP32-C3 sdkconfig。通过 USB 序列号区分 C3 接收器和 S3 底盘控制器。正常行的 CH1～CH10 为映射后的 1000～2000。SBUS 丢帧时输出 `[SBUS] LOST`，失控时输出 `[SBUS] FAILSAFE`。主机应立即丢弃旧值，并在停止收帧时超时停车。
+
+当前 HT-10A 实测 CH5 回弹值为 1500，按住为 2000。CH6 为 1000 或 2000。底盘使用 rose-robot-base/ros2/rose_console 的接收逻辑，旧 ros2_ws 示例不会处理这些失效条件，不用于实车控制。
